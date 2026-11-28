@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from 'macros.html' import icon %}
+{% block title %}Document History{% endblock %}
+{% block heading %}Document History{% endblock %}
+{% block subheading %}Every processed document, stored in MySQL without original sensitive text{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="toolbar">
+    <div class="search">{{ icon('search', 18) }}<input type="search" id="historySearch" placeholder="Search by filename…" aria-label="Search by filename"></div>
+    <select id="statusFilter" aria-label="Filter by status">
+      <option value="">All statuses</option>
+      <option value="masked">Masked</option>
+      <option value="detected">Detected</option>
+      <option value="uploaded">Uploaded</option>
+      <option value="no_text">No text</option>
+      <option value="failed">Failed</option>
+    </select>
+    <span class="muted" id="historyCount"></span>
+  </div>
+  <div class="table-wrap">
+    <table class="table">
+      <thead>
+        <tr><th>ID</th><th>Document</th><th>Uploaded</th><th>Total PII</th><th>Categories</th><th>Status</th><th class="right">Actions</th></tr>
+      </thead>
+      <tbody id="historyBody"><tr><td colspan="7" class="muted">Loading…</td></tr></tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

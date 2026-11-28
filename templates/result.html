@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from 'macros.html' import icon %}
+{% block title %}Detection Results{% endblock %}
+{% block body_attrs %}data-doc-id="{{ doc_id }}"{% endblock %}
+{% block heading %}Detection Results{% endblock %}
+{% block subheading %}Review what was found and compare the original with the masked version{% endblock %}
+{% block content %}
+<div class="card picker hidden" id="docPicker">
+  <div class="card-head"><h3>Select a document</h3><span class="muted">Choose a processed document to review</span></div>
+  <ul class="recent-list" id="pickerList"><li class="muted">Loading…</li></ul>
+</div>
+
+<div id="resultView" class="hidden">
+  <div class="card doc-header">
+    <div class="doc-title">
+      <div class="file-icon lg">{{ icon('file', 26) }}</div>
+      <div>
+        <h2 id="docName">–</h2>
+        <p class="muted" id="docMeta"></p>
+      </div>
+    </div>
+    <div class="doc-actions">
+      <span class="badge" id="docStatus">–</span>
+      <button class="btn btn-outline" id="maskBtn" type="button">{{ icon('mask', 18) }}<span>Mask now</span></button>
+      <a class="btn btn-primary" id="downloadBtn" href="#">{{ icon('download', 18) }}<span>Download masked</span></a>
+    </div>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi card"><div class="kpi-icon c2">{{ icon('scan') }}</div><div><p>Total sensitive items</p><strong id="rTotal">–</strong><small id="rTotalSub">&nbsp;</small></div></div>
+    <div class="kpi card span-3"><div class="cat-counts" id="catCounts"></div></div>
+  </div>
+
+  <p class="note hidden" id="pdfNote">{{ icon('info', 16) }} PDF output contains the masked <em>extracted text</em>. The original PDF layout, fonts and images are not preserved in the download.</p>
+  <p class="note hidden" id="truncNote">Preview shows the first part of the document only. The download contains the full masked text.</p>
+
+  <div class="grid-2 compare">
+    <div class="card">
+      <div class="card-head"><h3>{{ icon('eye', 18) }} Original text</h3><span class="muted">Sensitive items highlighted</span></div>
+      <div class="legend" id="legend"></div>
+      <pre class="doc-preview" id="originalPreview"></pre>
+    </div>
+    <div class="card">
+      <div class="card-head"><h3>{{ icon('lock', 18) }} Masked text</h3><span class="muted">Safe to share</span></div>
+      <div class="legend placeholder-legend"><span class="muted">Masked values replace each detected item</span></div>
+      <pre class="doc-preview masked" id="maskedPreview"></pre>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h3>Detected items</h3><span class="muted">Only masked values are stored</span></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>#</th><th>Category</th><th>Masked value</th><th>Confidence</th><th>Position</th></tr></thead>
+        <tbody id="detTable"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="card empty-state hidden" id="emptyState">
+  <div class="empty-icon">{{ icon('file', 28) }}</div>
+  <h2 id="emptyTitle">No results yet</h2>
+  <p id="emptyText">Upload a document to see detection results here.</p>
+  <a class="btn btn-primary" href="{{ url_for('page_upload') }}">{{ icon('upload', 18) }}<span>Upload document</span></a>
+</div>
+{% endblock %}

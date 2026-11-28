@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from 'macros.html' import icon %}
+{% block title %}About Project{% endblock %}
+{% block heading %}About Project{% endblock %}
+{% block subheading %}AI-Based Government Document Personal Information Detection and Automatic Redaction System{% endblock %}
+{% block content %}
+<div class="card about-hero">
+  <span class="eyebrow dark">{{ icon('shield', 16) }} SecureDoc AI</span>
+  <h2>Reducing accidental exposure of personal information in official documents.</h2>
+  <p>Government offices and organisations routinely share certificates, application forms and letters that carry
+    citizens' phone numbers, Aadhaar numbers, PAN details and addresses. SecureDoc AI scans each document before it is
+    shared or stored, detects personally identifiable information (PII), and produces a masked copy automatically.</p>
+</div>
+
+<div class="card">
+  <div class="card-head"><h3>Processing pipeline</h3></div>
+  <div class="pipeline">
+    <div class="pipe-step"><div class="pipe-icon">{{ icon('upload', 22) }}</div><strong>1. Upload</strong><small>Type, size &amp; content validated; stored under a random name</small></div>
+    <div class="pipe-arrow"></div>
+    <div class="pipe-step"><div class="pipe-icon">{{ icon('file', 22) }}</div><strong>2. Extract</strong><small>Text pulled from TXT or PDF (pdfplumber / pypdf)</small></div>
+    <div class="pipe-arrow"></div>
+    <div class="pipe-step"><div class="pipe-icon">{{ icon('scan', 22) }}</div><strong>3. Detect</strong><small>Regex patterns + context rules + checksum confidence</small></div>
+    <div class="pipe-arrow"></div>
+    <div class="pipe-step"><div class="pipe-icon">{{ icon('mask', 22) }}</div><strong>4. Mask</strong><small>Category-specific masking; original never overwritten</small></div>
+    <div class="pipe-arrow"></div>
+    <div class="pipe-step"><div class="pipe-icon">{{ icon('db', 22) }}</div><strong>5. Record</strong><small>Counts &amp; masked values saved to MySQL</small></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head"><h3>Detection rules</h3></div>
+    <div class="table-wrap">
+      <table class="table compact">
+        <thead><tr><th>Category</th><th>Rule</th><th>Masked as</th></tr></thead>
+        <tbody>
+          <tr><td><span class="cat-tag" data-cat="MOBILE">Mobile</span></td><td>10 digits starting 6–9, optional +91 / 0 prefix</td><td class="mono">XXXXXXX210</td></tr>
+          <tr><td><span class="cat-tag" data-cat="EMAIL">Email</span></td><td>local@domain.tld</td><td class="mono">e******@gmail.com</td></tr>
+          <tr><td><span class="cat-tag" data-cat="AADHAAR">Aadhaar-like</span></td><td>12 digits, optional 4-4-4 grouping; Verhoeff check raises confidence</td><td class="mono">XXXX XXXX 9012</td></tr>
+          <tr><td><span class="cat-tag" data-cat="PAN">PAN-like</span></td><td>5 letters + 4 digits + 1 letter; 4th-letter entity check raises confidence</td><td class="mono">XXXXX1234X</td></tr>
+          <tr><td><span class="cat-tag" data-cat="PIN">PIN code</span></td><td>6 digits <em>with</em> address context ("PIN", "Address", "Chennai - ")</td><td class="mono">60XXXX</td></tr>
+          <tr><td><span class="cat-tag" data-cat="DOB">DOB</span></td><td>Valid date (5 formats) within 25 chars after "DOB", "Date of Birth", "born"</td><td class="mono">XX/XX/XXXX</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Security measures</h3></div>
+    <ul class="check-list">
+      <li>{{ icon('check', 18) }} Extension, size (max {{ max_upload_mb }} MB) and file-signature validation</li>
+      <li>{{ icon('check', 18) }} Random server-side filenames: no directory traversal</li>
+      <li>{{ icon('check', 18) }} Uploaded files are only read as data, never executed</li>
+      <li>{{ icon('check', 18) }} Parameterised SQL queries throughout</li>
+      <li>{{ icon('check', 18) }} Database credentials in environment variables</li>
+      <li>{{ icon('check', 18) }} Original sensitive text is never logged or stored in MySQL</li>
+      <li>{{ icon('check', 18) }} Content-Security-Policy &amp; no-store API responses</li>
+    </ul>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head"><h3>Technology stack</h3></div>
+    <div class="stack">
+      <span class="chip">Python Flask</span><span class="chip">Flask REST API</span><span class="chip">MySQL</span>
+      <span class="chip">PyMySQL</span><span class="chip">Pandas</span><span class="chip">Python re</span>
+      <span class="chip">pdfplumber</span><span class="chip">pypdf</span><span class="chip">ReportLab</span>
+      <span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript (SVG charts)</span>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Honest limitations</h3></div>
+    <ul class="plain-list">
+      <li>Detection is <strong>rule-based</strong> (regex + context rules). No machine-learning model is used.</li>
+      <li>A match means the text has the <em>format</em> of an identifier, not that it is genuine or belongs to a real person.</li>
+      <li>Masked PDFs contain extracted text; original layout, images and fonts are not preserved.</li>
+      <li>Scanned / image-only PDFs need OCR, which is not included in this version.</li>
+      <li>Names and free-text addresses are not detected.</li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

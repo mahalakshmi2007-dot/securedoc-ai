@@ -1,0 +1,7 @@
+Numbers that should NOT be flagged (DUMMY):
+Invoice amount 560034 rupees.            (6 digits without address context)
+Order ref 1234567                         (7 digits)
+Serial 98765432101234                     (14 digits - too long)
+Meeting date 15/08/2026                   (date without birth context)
+Phone extension 5123456789                (starts with 5 - not a mobile)
+Code ABCD12345                            (not PAN format)

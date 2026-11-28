@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% from 'macros.html' import icon %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block subheading %}Privacy overview across every processed document{% endblock %}
+{% block content %}
+<div class="hero card">
+  <div class="hero-copy">
+    <span class="eyebrow">{{ icon('lock', 16) }} Automatic PII redaction</span>
+    <h2>Share documents without sharing personal data.</h2>
+    <p>Upload a PDF or TXT file. SecureDoc AI finds mobile numbers, emails, Aadhaar-like and PAN-like
+      identifiers, PIN codes and dates of birth, then produces a masked copy, while the original stays untouched.</p>
+    <div class="hero-actions">
+      <a class="btn btn-light" href="{{ url_for('page_upload') }}">{{ icon('upload', 18) }}<span>Upload a document</span></a>
+      <a class="btn btn-ghost-light" href="{{ url_for('page_about') }}">How it works</a>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="doc-mock">
+      <div class="doc-line"><span>Mobile</span><b class="redact">XXXXXXX210</b></div>
+      <div class="doc-line"><span>Email</span><b class="redact">e******@gmail.com</b></div>
+      <div class="doc-line"><span>Aadhaar</span><b class="redact">XXXX XXXX 9012</b></div>
+      <div class="doc-line"><span>PAN</span><b class="redact">XXXXX1234X</b></div>
+      <div class="doc-scan"></div>
+    </div>
+  </div>
+</div>
+
+<div class="kpis">
+  <div class="kpi card"><div class="kpi-icon c1">{{ icon('file') }}</div><div><p>Documents processed</p><strong id="kpiDocs">–</strong><small id="kpiDocsSub">&nbsp;</small></div></div>
+  <div class="kpi card"><div class="kpi-icon c2">{{ icon('scan') }}</div><div><p>PII items detected</p><strong id="kpiPii">–</strong><small id="kpiPiiSub">&nbsp;</small></div></div>
+  <div class="kpi card"><div class="kpi-icon c3">{{ icon('mask') }}</div><div><p>Masked documents</p><strong id="kpiMasked">–</strong><small id="kpiMaskedSub">&nbsp;</small></div></div>
+  <div class="kpi card"><div class="kpi-icon c4">{{ icon('alert') }}</div><div><p>Documents containing PII</p><strong id="kpiWithPii">–</strong><small id="kpiWithPiiSub">&nbsp;</small></div></div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-head"><h3>Detections by category</h3><span class="muted">All documents</span></div>
+    <div id="categoryChart" class="chart"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Category share</h3><span class="muted">% of detected items</span></div>
+    <div id="donutChart" class="chart donut-wrap"></div>
+  </div>
+</div>
+
+<div class="grid-2 wide-left">
+  <div class="card">
+    <div class="card-head"><h3>Processing activity</h3><span class="muted">Documents per day</span></div>
+    <div id="dailyChart" class="chart"></div>
+  </div>
+  <div class="card">
+    <div class="card-head"><h3>Recent documents</h3><a class="link" href="{{ url_for('page_history') }}">View all</a></div>
+    <ul class="recent-list" id="recentList"><li class="muted">Loading…</li></ul>
+  </div>
+</div>
+{% endblock %}

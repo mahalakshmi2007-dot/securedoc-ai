@@ -1,0 +1,20 @@
+GOVERNMENT OF SAMPLE STATE - DEPARTMENT OF REVENUE (DUMMY DOCUMENT)
+Application for Income Certificate          Application No: APP/2026/48213
+
+Applicant Name : Test Citizen One
+Father's Name  : Test Parent
+Date of Birth  : 15/08/1990
+Mobile Number  : 9876543210
+Alternate No.  : +91 91234 56789
+Email          : test.citizen@example.com
+Aadhaar No.    : 2345 6789 0123
+PAN            : ABCPE1234F
+Address        : 12, Sample Street, Anna Nagar, Chennai - 600040
+Office Address : Block B, Demo Complex, Coimbatore, 641001
+
+Declaration: I declare that the information given above is true.
+Fee paid: Rs. 125000 vide receipt 482913 dated 01/02/2026.
+Issued on 05/02/2026 by the Tahsildar (dummy).
+
+Contact for queries: helpdesk@example.org or 0 9123456780
+Co-applicant DOB: 3rd March 1985, Aadhaar 345678901234, PAN ABCDE1234F

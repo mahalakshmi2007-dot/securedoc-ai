@@ -1,0 +1,68 @@
+test_confidence_rules (tests.test_detection_masking.TestAadhaar.test_confidence_rules) ... ok
+test_formats (tests.test_detection_masking.TestAadhaar.test_formats) ... ok
+test_mixed_separators_rejected (tests.test_detection_masking.TestAadhaar.test_mixed_separators_rejected) ... ok
+test_verhoeff (tests.test_detection_masking.TestAadhaar.test_verhoeff) ... ok
+test_formats (tests.test_detection_masking.TestDOB.test_formats) ... ok
+test_invalid_dates (tests.test_detection_masking.TestDOB.test_invalid_dates) ... ok
+test_requires_birth_context (tests.test_detection_masking.TestDOB.test_requires_birth_context) ... ok
+test_emails (tests.test_detection_masking.TestEmail.test_emails) ... ok
+test_not_email (tests.test_detection_masking.TestEmail.test_not_email) ... ok
+test_mask_text_no_leak (tests.test_detection_masking.TestMasking.test_mask_text_no_leak) ... ok
+test_other_rules (tests.test_detection_masking.TestMasking.test_other_rules) ... ok
+test_spec_examples (tests.test_detection_masking.TestMasking.test_spec_examples) ... ok
+test_summary_counts (tests.test_detection_masking.TestMasking.test_summary_counts) ... ok
+test_plain_10_digit (tests.test_detection_masking.TestMobile.test_plain_10_digit) ... ok
+test_prefixed_and_spaced (tests.test_detection_masking.TestMobile.test_prefixed_and_spaced) ... ok
+test_rejects_invalid_start_and_length (tests.test_detection_masking.TestMobile.test_rejects_invalid_start_and_length) ... ok
+test_not_pan (tests.test_detection_masking.TestPAN.test_not_pan) ... ok
+test_pan (tests.test_detection_masking.TestPAN.test_pan) ... ok
+test_with_context (tests.test_detection_masking.TestPIN.test_with_context) ... ok
+test_without_context_ignored (tests.test_detection_masking.TestPIN.test_without_context_ignored) ... ok
+test_pdf_extraction_and_output (tests.test_detection_masking.TestProcessor.test_pdf_extraction_and_output) ... ok
+test_rejections (tests.test_detection_masking.TestProcessor.test_rejections) ... ok
+test_safe_join_blocks_traversal (tests.test_detection_masking.TestProcessor.test_safe_join_blocks_traversal) ... ok
+test_scanned_pdf_has_no_text (tests.test_detection_masking.TestProcessor.test_scanned_pdf_has_no_text) ... ok
+test_valid_save_uses_random_name (tests.test_detection_masking.TestProcessor.test_valid_save_uses_random_name) ... ok
+test_01_txt_pipeline (tests.test_api.APITest.test_01_txt_pipeline) ... 2026-11-28 09:16:25,825 INFO securedoc: Uploaded document id=1 type=txt size=824
+2026-11-28 09:16:25,832 INFO securedoc: Detection done id=1 total=13
+2026-11-28 09:16:25,840 INFO securedoc: Masked document id=1 items=13
+ok
+test_02_pdf_pipeline (tests.test_api.APITest.test_02_pdf_pipeline) ... 2026-11-28 09:16:25,848 INFO securedoc: Uploaded document id=2 type=pdf size=2489
+2026-11-28 09:16:25,860 INFO securedoc: Detection done id=2 total=10
+2026-11-28 09:16:25,876 INFO securedoc: Masked document id=2 items=10
+ok
+test_03_database_has_no_original_values (tests.test_api.APITest.test_03_database_has_no_original_values) ... 2026-11-28 09:16:25,880 INFO securedoc: Uploaded document id=3 type=txt size=824
+2026-11-28 09:16:25,885 INFO securedoc: Detection done id=3 total=13
+2026-11-28 09:16:25,890 INFO securedoc: Masked document id=3 items=13
+ok
+test_04_document_detail_and_list (tests.test_api.APITest.test_04_document_detail_and_list) ... 2026-11-28 09:16:25,894 INFO securedoc: Uploaded document id=4 type=pdf size=2489
+2026-11-28 09:16:25,906 INFO securedoc: Detection done id=4 total=10
+2026-11-28 09:16:25,936 INFO securedoc: Masked document id=4 items=10
+ok
+test_05_invalid_uploads (tests.test_api.APITest.test_05_invalid_uploads) ... ok
+test_06_oversize_upload (tests.test_api.APITest.test_06_oversize_upload) ... ok
+test_07_empty_and_scanned (tests.test_api.APITest.test_07_empty_and_scanned) ... 2026-11-28 09:16:25,967 INFO securedoc: Uploaded document id=5 type=txt size=11
+2026-11-28 09:16:25,970 INFO securedoc: Document id=5 has no extractable text
+2026-11-28 09:16:25,974 INFO securedoc: Uploaded document id=6 type=pdf size=1367
+2026-11-28 09:16:25,979 INFO securedoc: Document id=6 has no extractable text
+ok
+test_08_no_pii_document (tests.test_api.APITest.test_08_no_pii_document) ... 2026-11-28 09:16:25,983 INFO securedoc: Uploaded document id=7 type=txt size=232
+2026-11-28 09:16:25,985 INFO securedoc: Detection done id=7 total=0
+2026-11-28 09:16:25,988 INFO securedoc: Masked document id=7 items=0
+ok
+test_09_bad_ids (tests.test_api.APITest.test_09_bad_ids) ... ok
+test_10_download_before_mask (tests.test_api.APITest.test_10_download_before_mask) ... 2026-11-28 09:16:25,993 INFO securedoc: Uploaded document id=8 type=txt size=824
+ok
+test_11_dashboard (tests.test_api.APITest.test_11_dashboard) ... ok
+test_12_pages_render (tests.test_api.APITest.test_12_pages_render) ... /root/.local/lib/python3.13/site-packages/jinja2/nodes.py:140: ResourceWarning: unclosed file <_io.FileIO name=3 mode='rb+' closefd=True>
+  for name, arg in zip(self.fields, fields):
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_13_security_headers (tests.test_api.APITest.test_13_security_headers) ... ok
+test_14_db_unavailable_returns_503 (tests.test_api.APITest.test_14_db_unavailable_returns_503) ... 2026-11-28 09:16:26,057 ERROR securedoc: Database unavailable: simulated outage
+ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 0.356s
+
+OK

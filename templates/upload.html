@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from 'macros.html' import icon %}
+{% block title %}Upload Document{% endblock %}
+{% block heading %}Upload Document{% endblock %}
+{% block subheading %}Scan a PDF or TXT file for personal information and mask it automatically{% endblock %}
+{% block actions %}{% endblock %}
+{% block content %}
+<div class="grid-2 wide-left">
+  <div class="card">
+    <form id="uploadForm" novalidate>
+      <label class="dropzone" id="dropzone" for="fileInput">
+        <input type="file" id="fileInput" name="file" accept=".pdf,.txt,application/pdf,text/plain">
+        <div class="dz-icon">{{ icon('upload', 30) }}</div>
+        <h3>Drag &amp; drop your document here</h3>
+        <p>or <span class="link">browse files</span></p>
+        <div class="dz-meta"><span class="chip">PDF</span><span class="chip">TXT</span><span class="muted">Max {{ max_upload_mb }} MB</span></div>
+      </label>
+
+      <div class="file-card hidden" id="fileCard">
+        <div class="file-icon">{{ icon('file', 22) }}</div>
+        <div class="file-info"><strong id="fileName"></strong><span id="fileMeta" class="muted"></span></div>
+        <button type="button" class="icon-btn" id="clearFile" aria-label="Remove file">✕</button>
+      </div>
+
+      <div class="alert alert-error hidden" id="uploadError" role="alert"></div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="processBtn" disabled>
+        {{ icon('shield', 18) }}<span>Scan &amp; mask document</span>
+      </button>
+    </form>
+
+    <ol class="steps" id="steps">
+      <li data-step="upload"><span class="step-dot"></span><div><strong>Upload</strong><small>Validate type, size and content</small></div><em class="step-state">Waiting</em></li>
+      <li data-step="detect"><span class="step-dot"></span><div><strong>Detect PII</strong><small>Regex + rule-based context checks</small></div><em class="step-state">Waiting</em></li>
+      <li data-step="mask"><span class="step-dot"></span><div><strong>Mask &amp; protect</strong><small>Generate a masked copy, original preserved</small></div><em class="step-state">Waiting</em></li>
+    </ol>
+
+    <div class="result-summary hidden" id="resultSummary">
+      <div class="rs-head">{{ icon('check', 26) }}<div><h3 id="rsTitle">Document protected</h3><p id="rsText" class="muted"></p></div></div>
+      <div class="chips" id="rsChips"></div>
+      <p class="note hidden" id="rsNote"></p>
+      <div class="btn-row">
+        <a class="btn btn-primary" id="rsView" href="#">{{ icon('eye', 18) }}<span>View detection results</span></a>
+        <a class="btn btn-outline" id="rsDownload" href="#">{{ icon('download', 18) }}<span>Download masked file</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card side-info">
+    <h3>What gets detected</h3>
+    <ul class="detect-list">
+      <li><span class="cat-dot" data-cat="MOBILE"></span><div><strong>Mobile numbers</strong><small>9876543210 → XXXXXXX210</small></div></li>
+      <li><span class="cat-dot" data-cat="EMAIL"></span><div><strong>Email addresses</strong><small>example@gmail.com → e******@gmail.com</small></div></li>
+      <li><span class="cat-dot" data-cat="AADHAAR"></span><div><strong>Aadhaar-like numbers</strong><small>1234 5678 9012 → XXXX XXXX 9012</small></div></li>
+      <li><span class="cat-dot" data-cat="PAN"></span><div><strong>PAN-like identifiers</strong><small>ABCDE1234F → XXXXX1234X</small></div></li>
+      <li><span class="cat-dot" data-cat="PIN"></span><div><strong>PIN codes</strong><small>600028 → 60XXXX (with address context)</small></div></li>
+      <li><span class="cat-dot" data-cat="DOB"></span><div><strong>Dates of birth</strong><small>DOB: 15/08/1990 → XX/XX/XXXX</small></div></li>
+    </ul>
+    <div class="note">
+      <strong>Good to know</strong>
+      A pattern match shows that text <em>looks like</em> an identifier; it does not prove the number is genuine
+      or belongs to a real person. For PDFs, the masked download contains the extracted text. The original layout
+      is not preserved. Scanned (image-only) PDFs have no extractable text.
+    </div>
+  </div>
+</div>
+{% endblock %}
